@@ -55,9 +55,7 @@ export default function DiaryRequestDetail() {
           <dt>다이어리</dt>
           <dd>{r.status === "closed" ? "잠김" : "작성 중"}</dd>
         </dl>
-        <div>
-          <PrintLinkButton id={r._id} />
-        </div>
+        <PrintLinkButton id={r._id} />
       </div>
 
       <section className="inq-card" aria-labelledby="diary-address">
@@ -91,7 +89,10 @@ export default function DiaryRequestDetail() {
 
 /** 클릭 직후 창을 먼저 열어 팝업 차단을 피하고, 토큰을 받으면 그 창을 인쇄 화면으로 보낸다 */
 function PrintLinkButton({ id }: { id: string }) {
+  const { hasPermission } = usePermission();
   const [busy, setBusy] = useState(false);
+  // 백엔드 print-link 는 LETTERS_WRITE 가 필요하다(adminRoutes). 읽기 전용 관리자에게는 버튼을 안 보인다
+  if (!hasPermission(PERMISSIONS.LETTERS_WRITE)) return null;
   const open = async () => {
     const w = window.open("", "_blank");
     if (w) w.opener = null;
@@ -109,9 +110,11 @@ function PrintLinkButton({ id }: { id: string }) {
     }
   };
   return (
-    <Button type="button" variant="secondary" loading={busy} onClick={open}>
-      인쇄 화면 열기 (15분 링크)
-    </Button>
+    <div>
+      <Button type="button" variant="secondary" loading={busy} onClick={open}>
+        인쇄 화면 열기 (15분 링크)
+      </Button>
+    </div>
   );
 }
 
