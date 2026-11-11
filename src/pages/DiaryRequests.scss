@@ -1,0 +1,50 @@
+.diary-muted {
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.diary-dl {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 14px;
+
+  dt {
+    color: #6b7280;
+  }
+
+  dd {
+    margin: 0;
+    color: #111827;
+    word-break: break-word;
+  }
+}
+
+.diary-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  background: #f3f4f6;
+  color: #374151;
+
+  &--requested {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  &--approved,
+  &--printing {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  &--sent,
+  &--delivered {
+    background: #d1fae5;
+    color: #065f46;
+  }
+}

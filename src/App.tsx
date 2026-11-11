@@ -22,6 +22,8 @@ import AdStats from "./pages/AdStats";
 import Announcements from "./pages/Announcements";
 import Inquiries from "./pages/Inquiries";
 import InquiryDetail from "./pages/InquiryDetail";
+import DiaryRequests from "./pages/DiaryRequests";
+import DiaryRequestDetail from "./pages/DiaryRequestDetail";
 import { NoticeHost } from "./components/common/Notice";
 
 const queryClient = new QueryClient({
@@ -86,6 +88,8 @@ function AppRoutes() {
         <Route path="letters/:id" element={<LetterDetailPage />} />
         <Route path="physical-letters" element={<PhysicalLetters />} />
         <Route path="physical-letters/requests" element={<PhysicalLetterRequests />} />
+        <Route path="diaries" element={<DiaryRequests />} />
+        <Route path="diaries/:id" element={<DiaryRequestDetail />} />
         <Route path="change-password" element={<ChangePassword />} />
         <Route path="ads" element={<Ads />} />
         <Route path="ads/new" element={<AdNew />} />

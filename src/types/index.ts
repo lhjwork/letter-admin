@@ -379,3 +379,39 @@ export interface InquiryDetail extends InquiryItem {
   userId?: string;
   email?: string;
 }
+
+// ===== 다이어리 책으로 받기 =====
+export const DIARY_PHYSICAL_STATUSES = ["requested", "approved", "printing", "sent", "delivered", "rejected"] as const;
+export type DiaryPhysicalStatus = "none" | (typeof DIARY_PHYSICAL_STATUSES)[number];
+export interface DiaryAddress {
+  name: string;
+  phone: string;
+  zipCode: string;
+  address1: string;
+  address2?: string;
+  memo?: string;
+}
+export interface DiaryPhysical {
+  status: DiaryPhysicalStatus;
+  binding: "spring" | "perfect";
+  copies: number;
+  address?: DiaryAddress;
+  requestedAt?: string;
+  updatedAt?: string;
+  notes?: string;
+}
+/** GET admin/diaries/physical-requests 한 행. userId 는 populate(name realName email), 탈퇴 사용자면 null */
+export interface DiaryRequest {
+  _id: string;
+  title: string;
+  month: string;
+  cover: string;
+  paper: string;
+  font: string;
+  sections: string[];
+  status: "writing" | "closed";
+  userId: { _id: string; name?: string; realName?: string; email?: string } | null;
+  physical: DiaryPhysical;
+  createdAt: string;
+  updatedAt: string;
+}
