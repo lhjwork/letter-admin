@@ -29,6 +29,9 @@ jobs:
           context: .
           push: true
           tags: ${{ env.IMAGE }}:latest,${{ env.IMAGE }}:${{ github.sha }}
+          # 사용자 사이트 주소(다이어리 인쇄 링크). 다른 주소면 레포 Settings → Variables 에 VITE_APP_URL
+          build-args: |
+            VITE_APP_URL=${{ vars.VITE_APP_URL || 'https://letter.seoul.kr' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
   deploy:
